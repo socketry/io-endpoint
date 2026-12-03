@@ -64,6 +64,15 @@ module IO::Endpoint
 			# It may not be supported by the protocol (e.g. UDP). ¯\_(ツ)_/¯
 		end
 		
+		# Bind a socket to a local address.
+		# This is an extension point for subclasses to provide additional functionality.
+		#
+		# @parameter socket [Socket] The socket to bind.
+		# @parameter local_address [Address] The local address to bind to.
+		def socket_bind(socket, local_address)
+			socket.bind(local_address.to_sockaddr)
+		end
+		
 		# Connect a socket to a remote address.
 		# This is an extension point for subclasses to provide additional functionality.
 		#
@@ -164,7 +173,7 @@ module IO::Endpoint
 					set_timeout(socket, bound_timeout)
 				end
 				
-				socket.bind(local_address.to_sockaddr)
+				socket_bind(socket, local_address)
 				
 				if backlog
 					begin
